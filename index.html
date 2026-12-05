@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Binnovate — Presentasi Interaktif PKM-GFT 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --f: #0F5132;
+            --s: #2D6A4F;
+            --l: #40916C;
+            --m: #D8F3DC;
+            --b: #F8FAF7;
+            --c: #1E293B;
+            --t: #0E8A8F
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            user-select: none
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            background: var(--b);
+            color: var(--c);
+            font: 14px/1.55 Inter, sans-serif
+        }
+
+        h1,
+        h2,
+        h3,
+        .d {
+            font-family: 'Plus Jakarta Sans', sans-serif
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 800;
+            color: var(--f);
+            line-height: 1.15;
+            margin: .2rem 0
+        }
+
+        h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--f)
+        }
+
+        #bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0
+        }
+
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .35;
+            z-index: 0;
+            animation: bl 16s ease-in-out infinite
+        }
+
+        @keyframes bl {
+            50% {
+                transform: translate(60px, -50px) scale(1.2)
+            }
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            padding: 4.5rem 3rem 5.5rem;
+            display: flex;
+            opacity: 0;
+            visibility: hidden;
+            transition: all .8s cubic-bezier(.22, 1, .36, 1);
+            z-index: 1;
+            overflow-y: auto
+        }
+
+        .slide.after {
+            transform: translateX(90px) scale(.95) rotate(.6deg)
+        }
+
+        .slide.before {
+            transform: translateX(-90px) scale(.95) rotate(-.6deg)
+        }
+
+        .slide.on {
+            opacity: 1;
+            visibility: visible;
+            transform: none
+        }
+
+        .w {
+            width: 100%;
+            max-width: 1120px;
+            margin: auto
+        }
+
+        .r {
+            opacity: 0
+        }
+
+        .on .r {
+            opacity: 1;
+            animation: rev .9s cubic-bezier(.22, 1, .36, 1) backwards;
+            animation-delay: var(--d, 0s)
+        }
+
+        @keyframes rev {
+            from {
+                opacity: 0;
+                transform: translateY(36px) scale(.94);
+                filter: blur(8px)
+            }
+        }
+
+        .card {
+            background: #fffffff0;
+            border: 1px solid #0f513220;
+            border-radius: 1.2rem;
+            padding: 1.15rem;
+            box-shadow: 0 14px 32px -16px #0f513266;
+            transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+            transition: transform .2s, box-shadow .3s
+        }
+
+        .card:hover {
+            box-shadow: 0 22px 40px -14px #0f513288
+        }
+
+        .k {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--t)
+        }
+
+        .p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: .3rem
+        }
+
+        .sm {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: .25rem
+        }
+
+        .g {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(var(--m, 230px), 1fr));
+            margin-top: 1.2rem
+        }
+
+        .sp {
+            display: grid;
+            gap: 1.6rem;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            align-items: center
+        }
+
+        .col>*+* {
+            margin-top: .9rem
+        }
+
+        .ic {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .ib {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            position: relative;
+            flex: none;
+            background: linear-gradient(135deg, var(--l), var(--f));
+            animation: fl 3.6s ease-in-out infinite;
+            box-shadow: 0 8px 18px -6px #0f513299
+        }
+
+        .ib::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 2px solid var(--l);
+            animation: pr 2.6s ease-out infinite
+        }
+
+        .ib.t {
+            background: linear-gradient(135deg, #5FC9C4, var(--t))
+        }
+
+        .ib.t::after {
+            border-color: var(--t)
+        }
+
+        .ib.s {
+            background: linear-gradient(135deg, #74C69D, var(--s))
+        }
+
+        @keyframes fl {
+            50% {
+                transform: translateY(-6px) rotate(-4deg)
+            }
+        }
+
+        @keyframes pr {
+            0% {
+                transform: scale(1);
+                opacity: .7
+            }
+
+            100% {
+                transform: scale(1.55);
+                opacity: 0
+            }
+        }
+
+        .gt {
+            background: linear-gradient(90deg, var(--f), var(--l), var(--t), var(--f));
+            background-size: 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: sh 6s linear infinite
+        }
+
+        @keyframes sh {
+            to {
+                background-position: 300%
+            }
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: var(--m);
+            color: var(--f);
+            font-weight: 700;
+            font-size: 11px;
+            padding: .3rem .8rem;
+            border-radius: 99px
+        }
+
+        .pill.t {
+            background: #D9F2F1;
+            color: #0B5F63
+        }
+
+        .pill.d {
+            background: var(--f);
+            color: #fff
+        }
+
+        .bar {
+            height: 11px;
+            background: #e2e8f0;
+            border-radius: 9px;
+            overflow: hidden;
+            margin-top: .3rem
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--l), var(--f));
+            border-radius: 9px;
+            transition: width 1.6s .6s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        .on .bar i {
+            width: var(--w)
+        }
+
+        .big {
+            font: 800 2.6rem/1 'Plus Jakarta Sans';
+            color: var(--f)
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: .8rem
+        }
+
+        .sb {
+            justify-content: space-between
+        }
+
+        .btn {
+            border: 2px solid #e2e8f0;
+            background: #fff;
+            border-radius: .9rem;
+            padding: .8rem;
+            text-align: left;
+            cursor: pointer;
+            font: inherit;
+            transition: .2s
+        }
+
+        .btn:hover {
+            border-color: var(--f);
+            transform: translateY(-3px)
+        }
+
+        .btn b {
+            display: block;
+            color: var(--f);
+            font-size: 12px
+        }
+
+        .btn span {
+            font-size: 11px;
+            color: #64748b
+        }
+
+        .cta {
+            border: 0;
+            background: linear-gradient(135deg, var(--l), var(--f));
+            color: #fff;
+            font: 700 12px 'Plus Jakarta Sans';
+            padding: .85rem 1rem;
+            border-radius: .9rem;
+            cursor: pointer;
+            width: 100%;
+            transition: .2s
+        }
+
+        .cta:hover {
+            transform: scale(1.03)
+        }
+
+        .tab {
+            display: flex;
+            gap: .7rem;
+            align-items: center;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            font: 700 12px Inter;
+            padding: .8rem;
+            border-radius: .9rem;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            color: var(--c);
+            margin-bottom: .6rem;
+            transition: .25s
+        }
+
+        .tab.a {
+            background: var(--f);
+            color: #fff;
+            transform: translateX(8px)
+        }
+
+        .shake {
+            animation: shk .4s
+        }
+
+        @keyframes shk {
+            25% {
+                transform: translateX(-7px)
+            }
+
+            75% {
+                transform: translateX(7px)
+            }
+        }
+
+        .pop {
+            animation: pp .5s
+        }
+
+        @keyframes pp {
+            50% {
+                transform: scale(1.04);
+                background: var(--m)
+            }
+        }
+
+        .hid {
+            display: none
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px
+        }
+
+        th {
+            background: var(--f);
+            color: #fff;
+            padding: .7rem;
+            text-align: left;
+            font-family: 'Plus Jakarta Sans'
+        }
+
+        td {
+            padding: .7rem;
+            border-top: 1px solid #e2e8f0;
+            background: #fff
+        }
+
+        tr.me td {
+            background: var(--m);
+            font-weight: 700;
+            color: var(--f)
+        }
+
+        td .ic {
+            width: 18px;
+            height: 18px;
+            color: var(--l)
+        }
+
+        .no {
+            color: #cbd5e1
+        }
+
+        .dn {
+            width: 230px;
+            height: 230px;
+            transform: rotate(-90deg)
+        }
+
+        .dn circle {
+            stroke-dasharray: 0 999;
+            transition: stroke-dasharray 1.4s .5s cubic-bezier(.22, 1, .36, 1), stroke-width .25s;
+            cursor: pointer
+        }
+
+        .on .dn circle {
+            stroke-dasharray: var(--l) 999
+        }
+
+        .dn circle:hover {
+            stroke-width: 34
+        }
+
+        .li {
+            display: flex;
+            justify-content: space-between;
+            gap: .6rem;
+            padding: .5rem .7rem;
+            border-radius: .7rem;
+            background: #f1f5f9;
+            margin-bottom: .45rem;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s
+        }
+
+        .li:hover {
+            background: var(--m);
+            transform: translateX(5px)
+        }
+
+        .rr {
+            animation: rd 3s ease-out infinite;
+            transform-origin: 180px 115px
+        }
+
+        .rr2 {
+            animation-delay: 1.5s
+        }
+
+        @keyframes rd {
+            0% {
+                transform: scale(.4);
+                opacity: .9
+            }
+
+            100% {
+                transform: scale(2.1);
+                opacity: 0
+            }
+        }
+
+        .fw {
+            stroke-dasharray: 6 6;
+            animation: df 1.4s linear infinite
+        }
+
+        @keyframes df {
+            to {
+                stroke-dashoffset: -24
+            }
+        }
+
+        .orb {
+            animation: spin 24s linear infinite;
+            transform-origin: center
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .hero {
+            position: relative;
+            width: 310px;
+            height: 310px;
+            margin: auto;
+            display: grid;
+            place-items: center
+        }
+
+        .hero>.bgc {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff, var(--m));
+            box-shadow: 0 30px 60px -20px #0f513277
+        }
+
+        .hero svg.lg {
+            width: 230px;
+            position: relative;
+            animation: br 6s ease-in-out infinite
+        }
+
+        @keyframes br {
+            50% {
+                transform: scale(1.05) rotate(3deg)
+            }
+        }
+
+        .chip {
+            position: absolute;
+            animation: fl 4s ease-in-out infinite
+        }
+
+        .lb {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: .7rem;
+            border-radius: .9rem;
+            background: #f1f5f9;
+            margin-top: .5rem;
+            border: 1px solid transparent
+        }
+
+        .lb.me {
+            background: var(--m);
+            border-color: var(--f);
+            font-weight: 700
+        }
+
+        .lb.fl {
+            animation: pp .8s
+        }
+
+        .rk {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--f);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font: 800 11px 'Plus Jakarta Sans'
+        }
+
+        .mk.hid {
+            display: none
+        }
+
+        .mi {
+            height: 96px;
+            border-radius: .9rem;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            background: linear-gradient(135deg, #74C69D, var(--f));
+            margin-bottom: .6rem
+        }
+
+        .mi .ic {
+            width: 44px;
+            height: 44px;
+            animation: fl 3s ease-in-out infinite
+        }
+
+        .st {
+            position: relative;
+            padding-top: .3rem
+        }
+
+        .st .n {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            font: 800 2rem 'Plus Jakarta Sans';
+            color: #0f513214
+        }
+
+        .ph {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: linear-gradient(135deg, #74C69D, #0E8A8F);
+            box-shadow: 0 12px 26px -14px #0f513288
+        }
+
+        .ph svg,
+        .ph img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block
+        }
+
+        .ph img {
+            object-fit: cover;
+            transition: opacity .7s, transform 1.2s
+        }
+
+        .ph:hover img {
+            transform: scale(1.07)
+        }
+
+        .ph span {
+            position: absolute;
+            z-index: 2;
+            left: 8px;
+            bottom: 8px;
+            background: #0b3d3fb3;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            padding: .2rem .6rem;
+            border-radius: 99px;
+            backdrop-filter: blur(6px)
+        }
+
+        .bn {
+            animation: fl 3.4s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center
+        }
+
+        .ph .fw {
+            stroke-dasharray: 6 6
+        }
+
+        .mr {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.6rem
+        }
+
+        .mr .card {
+            padding: .9rem 1rem
+        }
+
+        @media(max-width:700px) {
+            .mr {
+                gap: .5rem
+            }
+
+            .mr .card {
+                padding: .6rem
+            }
+
+            .mr h3 {
+                font-size: 11px
+            }
+        }
+
+        header {
+            position: fixed;
+            top: 12px;
+            left: 18px;
+            right: 18px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 30;
+            pointer-events: none
+        }
+
+        header>* {
+            pointer-events: auto
+        }
+
+        .gl {
+            background: #ffffffd9;
+            backdrop-filter: blur(10px);
+            border: 1px solid #0f513220;
+            border-radius: 99px;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .4rem .8rem;
+            font: 700 11px 'Plus Jakarta Sans';
+            color: var(--f);
+            cursor: pointer;
+            box-shadow: 0 4px 12px -6px #0003
+        }
+
+        .gl .ic {
+            width: 16px;
+            height: 16px
+        }
+
+        #pg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            width: 5%;
+            background: linear-gradient(90deg, var(--f), var(--l), var(--t));
+            z-index: 40;
+            transition: width .7s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        nav {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            background: #ffffffe6;
+            backdrop-filter: blur(12px);
+            padding: .45rem .9rem;
+            border-radius: 99px;
+            border: 1px solid #0f513220;
+            box-shadow: 0 10px 30px -10px #0f513266
+        }
+
+        nav button {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--m);
+            color: var(--f);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: .2s
+        }
+
+        nav button:hover {
+            background: var(--f);
+            color: #fff;
+            transform: scale(1.1)
+        }
+
+        nav button:disabled {
+            opacity: .3;
+            pointer-events: none
+        }
+
+        #gm {
+            position: fixed;
+            inset: 0;
+            background: #0f231ae0;
+            backdrop-filter: blur(12px);
+            z-index: 50;
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+            overflow: auto;
+            padding: 2.5rem
+        }
+
+        #gm.o {
+            opacity: 1;
+            visibility: visible
+        }
+
+        #gc {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: .8rem;
+            max-width: 1100px;
+            margin: 1.5rem auto
+        }
+
+        #gc div {
+            background: #ffffff1a;
+            border: 1px solid #ffffff26;
+            color: #fff;
+            border-radius: .9rem;
+            padding: .9rem;
+            cursor: pointer;
+            min-height: 90px;
+            transition: .2s
+        }
+
+        #gc div:hover {
+            background: var(--f);
+            transform: translateY(-4px)
+        }
+
+        #gc b {
+            color: #6ee7b7;
+            font-size: 11px
+        }
+
+        @media(max-width:700px) {
+            .slide {
+                padding: 4.2rem 1rem 5.5rem
+            }
+
+            .sp {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <symbol id="i-leaf" viewBox="0 0 24 24">
+                <path d="M5 19c0-8 5-14 15-14 0 10-5 15-13 15" />
+                <path d="M5 19c3-5 6-8 10-10" />
+            </symbol>
+            <symbol id="i-trash" viewBox="0 0 24 24">
+                <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />
+            </symbol>
+            <symbol id="i-recycle" viewBox="0 0 24 24">
+                <path d="M20 12a8 8 0 0 0-14-5M4 12a8 8 0 0 0 14 5" />
+                <path d="M6 3v4h4M18 21v-4h-4" />
+            </symbol>
+            <symbol id="i-play" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M10 8.5l5 3.5-5 3.5z" />
+            </symbol>
+            <symbol id="i-star" viewBox="0 0 24 24">
+                <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />
+            </symbol>
+            <symbol id="i-users" viewBox="0 0 24 24">
+                <circle cx="9" cy="8" r="3" />
+                <path d="M3 19c0-3.5 3-6 6-6s6 2.5 6 6" />
+                <circle cx="17" cy="9" r="2.5" />
+                <path d="M17 14c2.5 0 4 2 4 5" />
+            </symbol>
+            <symbol id="i-shop" viewBox="0 0 24 24">
+                <path
+                    d="M4 9l1-5h14l1 5M4 9c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0M5 11v9h14v-9M10 20v-5h4v5" />
+            </symbol>
+            <symbol id="i-camera" viewBox="0 0 24 24">
+                <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+                <circle cx="12" cy="13" r="3.5" />
+            </symbol>
+            <symbol id="i-cloud" viewBox="0 0 24 24">
+                <path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z" />
+            </symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24">
+                <path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6" />
+            </symbol>
+            <symbol id="i-truck" viewBox="0 0 24 24">
+                <path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" />
+                <circle cx="7" cy="17" r="2" />
+                <circle cx="17" cy="17" r="2" />
+            </symbol>
+            <symbol id="i-building" viewBox="0 0 24 24">
+                <path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" />
+            </symbol>
+            <symbol id="i-code" viewBox="0 0 24 24">
+                <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
+            </symbol>
+            <symbol id="i-search" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="6" />
+                <path d="M16 16l5 5" />
+            </symbol>
+            <symbol id="i-palette" viewBox="0 0 24 24">
+                <path
+                    d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.5-2.5H18a3 3 0 0 0 3-3c0-5-4-10.5-9-10.5z" />
+                <circle cx="8" cy="11" r="1" />
+                <circle cx="12" cy="7.5" r="1" />
+                <circle cx="16" cy="11" r="1" />
+            </symbol>
+            <symbol id="i-rocket" viewBox="0 0 24 24">
+                <path d="M12 3c4 2 6 6 5 11l-3 3h-4l-3-3c-1-5 1-9 5-11z" />
+                <circle cx="12" cy="10" r="1.8" />
+                <path d="M7 15l-3 3 3 .5M17 15l3 3-3 .5M10 20l2 2 2-2" />
+            </symbol>
+            <symbol id="i-check" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M8 12.5l3 3 5-6" />
+            </symbol>
+            <symbol id="i-alert" viewBox="0 0 24 24">
+                <path d="M12 3l10 17H2z" />
+                <path d="M12 10v4M12 17.5v.5" />
+            </symbol>
+            <symbol id="i-drop" viewBox="0 0 24 24">
+                <path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" />
+            </symbol>
+            <symbol id="i-wind" viewBox="0 0 24 24">
+                <path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7" />
+            </symbol>
+            <symbol id="i-target" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1" />
+            </symbol>
+            <symbol id="i-heart" viewBox="0 0 24 24">
+                <path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" />
+            </symbol>
+            <symbol id="i-chip" viewBox="0 0 24 24">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+                <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
+            </symbol>
+            <symbol id="i-bolt" viewBox="0 0 24 24">
+                <path d="M13 3L5 13h6l-1 8 8-10h-6z" />
+            </symbol>
+            <symbol id="i-chat" viewBox="0 0 24 24">
+                <path d="M4 5h16v11H9l-5 4z" />
+            </symbol>
+            <symbol id="i-coin" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v10M9.5 9.5c.5-1 4.5-1.5 4.5.5 0 2.5-4.5 1.5-4.5 4 0 2 4 1.5 4.5.5" />
+            </symbol>
+            <symbol id="i-prev" viewBox="0 0 24 24">
+                <path d="M15 18l-6-6 6-6" />
+            </symbol>
+            <symbol id="i-next" viewBox="0 0 24 24">
+                <path d="M9 18l6-6-6-6" />
+            </symbol>
+            <symbol id="i-grid" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="2" />
+                <rect x="14" y="3" width="7" height="7" rx="2" />
+                <rect x="3" y="14" width="7" height="7" rx="2" />
+                <rect x="14" y="14" width="7" height="7" rx="2" />
+            </symbol>
+            <symbol id="i-full" viewBox="0 0 24 24">
+                <path
+                    d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <canvas id="bg"></canvas>
+    <div class="blob" style="width:380px;height:380px;background:#74C69D;top:-120px;left:-100px"></div>
+    <div class="blob"
+        style="width:420px;height:420px;background:#8FD9D6;bottom:-160px;right:-120px;animation-delay:-8s"></div>
+    <div id="pg"></div>
+    <header>
+        <div class="gl" onclick="go(0)"><svg class="ic">
+                <use href="#i-leaf" />
+            </svg>BINNOVATE <span style="color:#94a3b8;font-weight:500">| PKM-GFT 2026</span></div>
+        <div class="row">
+            <div class="gl" onclick="tg()"><svg class="ic">
+                    <use href="#i-grid" />
+                </svg>Semua Slide</div>
+            <div class="gl" onclick="fs()"><svg class="ic">
+                    <use href="#i-full" />
+                </svg></div>
+        </div>
+    </header>
+    <main id="stage"></main>
+    <nav>
+        <button id="pv" onclick="pr()"><svg class="ic">
+                <use href="#i-prev" />
+            </svg></button>
+        <div style="text-align:center;min-width:140px">
+            <div class="d" id="ct" style="font-weight:800;font-size:12px;color:var(--f)"></div>
+            <div id="tt" style="font-size:10px;color:#64748b"></div>
+        </div>
+        <button id="nx" onclick="nx()"><svg class="ic">
+                <use href="#i-next" />
+            </svg></button>
+    </nav>
+    <div id="gm">
+        <div
+            style="max-width:1100px;margin:auto;color:#fff;display:flex;justify-content:space-between;align-items:center">
+            <div>
+                <h3 style="color:#fff;font-size:20px">Navigasi Cepat Slide</h3>
+                <p style="font-size:12px;color:#a7f3d0">Klik slide untuk melompat • ESC / G untuk menutup</p>
+            </div>
+            <div class="gl" onclick="tg()">✕ Tutup</div>
+        </div>
+        <div id="gc"></div>
+    </div>
+
+    <script>
+        const I = (n, c = '') => `<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
+        const B = (n, k = '') => `<div class="ib ${k}">${I(n)}</div>`;
+        const SV = x => `<svg viewBox="0 36 400 108" preserveAspectRatio="xMidYMid slice">${x}</svg>`;
+        const bn = (x, c, d, i, t) => `<g class="bn" style="animation-delay:${t}s"><rect x="${x}" y="62" width="64" height="76" rx="8" fill="${c}"/><rect x="${x - 5}" y="54" width="74" height="12" rx="5" fill="${d}"/>${i}</g>`;
+        const SCN = {
+            dump: SV(`<rect width="400" height="160" fill="#CFE8E6"/><circle cx="340" cy="34" r="20" fill="#FFF3C4"/><path d="M0 160V110Q60 70 130 95T260 80T400 105V160z" fill="#7C8B8A"/><path d="M0 160V132Q90 104 200 128T400 120V160z" fill="#5B6B6A"/><circle cx="90" cy="108" r="6" fill="#E57373"/><rect x="150" y="96" width="12" height="9" rx="2" fill="#64B5F6"/><circle cx="215" cy="100" r="5" fill="#FFD54F"/><rect x="290" y="92" width="11" height="11" rx="2" fill="#A5D6A7"/><circle cx="60" cy="128" r="5" fill="#BA68C8"/><rect x="330" y="118" width="14" height="8" rx="2" fill="#FF8A65"/><path class="fw" d="M180 74q-8-10 0-20t0-20M230 72q-8-10 0-20t0-20" stroke="#0B5F63" fill="none" stroke-width="2"/>`),
+            bins: SV(`<rect width="400" height="160" fill="#DDF3E4"/><rect y="138" width="400" height="22" fill="#B7E4C7"/>${bn(60, '#40916C', '#0F5132', '<path d="M80 114c0-14 8-22 24-24 0 14-8 24-22 24M82 116c4-8 8-12 14-16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>', 0)}${bn(168, '#3B9BC4', '#1F6F94', '<path d="M196 112a14 14 0 0 0-24-9M188 94a14 14 0 0 1 12 20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M168 112l-4-8 8-2" stroke="#fff" stroke-width="3" fill="none"/>', .6)}${bn(276, '#64748B', '#334155', '<rect x="292" y="92" width="32" height="22" rx="4" fill="none" stroke="#fff" stroke-width="3"/>', 1.2)}`),
+            sort: SV(`<rect width="400" height="160" fill="#E3F6F1"/><rect y="140" width="400" height="20" fill="#B7E4C7"/><g class="bn"><path d="M70 96h96l-10 44H80z" fill="#40916C"/><path d="M96 80c0-12 6-18 20-20 0 12-6 20-18 20" fill="#74C69D"/></g><g class="bn" style="animation-delay:.8s"><path d="M230 96h96l-10 44H240z" fill="#3B9BC4"/><rect x="262" y="66" width="12" height="26" rx="4" fill="#BFE6F6"/><rect x="284" y="74" width="22" height="18" rx="3" fill="#8ED0EA"/></g><path class="fw" d="M200 30v70M190 90l10 10 10-10" stroke="#0E8A8F" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+            compost: SV(`<rect width="400" height="160" fill="#E4F4EA"/><circle cx="60" cy="36" r="20" fill="#FFF3C4"/><path d="M40 160Q60 84 200 78T360 160z" fill="#7B5B3F"/><path d="M90 160Q120 110 200 106T310 160z" fill="#5E4330"/><g class="bn"><path d="M200 82V50M200 62c-14-2-20-10-20-20 12 0 20 6 20 20M200 56c12-2 20-10 20-20-12 0-20 6-20 20" stroke="#2D6A4F" stroke-width="3" fill="#74C69D" stroke-linejoin="round"/></g><circle cx="150" cy="116" r="4" fill="#9BC53D"/><circle cx="250" cy="122" r="4" fill="#E9C46A"/><circle cx="210" cy="132" r="3" fill="#E76F51"/>`),
+            plant: SV(`<rect width="400" height="160" fill="#DCEFF2"/><rect x="250" y="40" width="110" height="80" fill="#2D6A4F"/><rect x="330" y="14" width="16" height="30" fill="#0F5132"/><path class="fw" d="M338 8q-8-8 0-14" stroke="#fff" stroke-width="3" fill="none"/><rect x="266" y="60" width="18" height="18" fill="#D8F3DC"/><rect x="296" y="60" width="18" height="18" fill="#D8F3DC"/><rect y="120" width="400" height="14" rx="7" fill="#475569"/><path class="fw" d="M10 127H390" stroke="#94A3B8" stroke-width="2"/><rect x="40" y="104" width="22" height="16" rx="3" fill="#3B9BC4"/><rect x="110" y="102" width="18" height="18" rx="3" fill="#0E8A8F"/><rect x="180" y="106" width="20" height="14" rx="3" fill="#74C69D"/>`)
+        };
+        const PHS = { "Garbage dump at Uyo.jpg": ["dump", "https://commons.wikimedia.org/wiki/Special:FilePath/Garbage%20dump%20at%20Uyo.jpg?width=800", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Garbage_dump_at_Uyo.jpg/800px-Garbage_dump_at_Uyo.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Garbage%20dump%20at%20Uyo.jpg"], "Sorted waste containers in Derendingen.jpg": ["bins", "https://commons.wikimedia.org/wiki/Special:FilePath/Sorted%20waste%20containers%20in%20Derendingen.jpg?width=800", "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Sorted_waste_containers_in_Derendingen.jpg/800px-Sorted_waste_containers_in_Derendingen.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Sorted%20waste%20containers%20in%20Derendingen.jpg"], "Trash Landfill.jpg": ["dump", "https://commons.wikimedia.org/wiki/Special:FilePath/Trash%20Landfill.jpg?width=800", "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Trash_Landfill.jpg/800px-Trash_Landfill.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Trash%20Landfill.jpg"], "Recycling Bins, Cheltenham, UK.jpg": ["bins", "https://commons.wikimedia.org/wiki/Special:FilePath/Recycling%20Bins%2C%20Cheltenham%2C%20UK.jpg?width=800", "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Recycling_Bins,_Cheltenham,_UK.jpg/800px-Recycling_Bins,_Cheltenham,_UK.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Recycling%20Bins%2C%20Cheltenham%2C%20UK.jpg"], "TriagemDeLixo.jpg": ["sort", "https://commons.wikimedia.org/wiki/Special:FilePath/TriagemDeLixo.jpg?width=800", "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/TriagemDeLixo.jpg/800px-TriagemDeLixo.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/TriagemDeLixo.jpg"], "Compost heap at Balubal high school (3172333308).jpg": ["compost", "https://commons.wikimedia.org/wiki/Special:FilePath/Compost%20heap%20at%20Balubal%20high%20school%20%283172333308%29.jpg?width=800", "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Compost_heap_at_Balubal_high_school_(3172333308).jpg/800px-Compost_heap_at_Balubal_high_school_(3172333308).jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Compost%20heap%20at%20Balubal%20high%20school%20%283172333308%29.jpg"], "Materials recovery facility 2.jpg": ["plant", "https://commons.wikimedia.org/wiki/Special:FilePath/Materials%20recovery%20facility%202.jpg?width=800", "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Materials_recovery_facility_2.jpg/800px-Materials_recovery_facility_2.jpg", "https://commons.wikimedia.org/wiki/Special:FilePath/Materials%20recovery%20facility%202.jpg"] };
+        const IM = (f, cap, h = 130) => { const d = PHS[f] || ['bins']; return `<div class="ph r" style="height:${h}px;margin-bottom:.8rem">${SCN[d[0]]}<img alt="${cap}" data-i="0" data-u="${d.slice(1).join('|')}" src="${d[1]}" style="opacity:0" onload="this.style.opacity=1" onerror="nxi(this)"><span>${cap}</span></div>` };
+        function nxi(e) { const u = e.dataset.u.split('|'), i = +e.dataset.i + 1; if (i < u.length) { e.dataset.i = i; e.src = u[i] } else e.remove() }
+        const H = (k, t, s = '') => `<div class="r"><div class="k">${k}</div><h2>${t}</h2>${s ? `<p class="p">${s}</p>` : ''}</div>`;
+        const C = (x, c = '', st = '') => `<div class="card r ${c}" style="${st}">${x}</div>`;
+        const IC = (n, t, d, k = '', extra = '') => C(`${B(n, k)}<h3 style="margin-top:.8rem">${t}</h3><p class="sm">${d}</p>${extra}`);
+        const N = (t, d = 0) => `<span class="n" data-t="${t}" data-d="${d}">0</span>`;
+        const donut = [
+            { n: 'Sisa Makanan', v: 37.9, c: '#0F5132', d: 'Komponen organik terbesar, berpotensi menjadi pupuk kompos bernilai tinggi.' },
+            { n: 'Plastik', v: 19.53, c: '#0E8A8F', d: 'Bernilai daur ulang tinggi jika tidak tercampur sisa makanan basah.' },
+            { n: 'Kayu / Ranting', v: 13.42, c: '#40916C', d: 'Biomassa halaman yang dapat dicacah menjadi campuran kompos.' },
+            { n: 'Kertas / Karton', v: 11.13, c: '#74C69D', d: 'Mudah diserap pengepul & industri kertas bila dijaga tetap kering.' },
+            { n: 'Logam, Kaca & Lainnya', v: 18.02, c: '#94A3B8', d: 'Meliputi logam (3,3%), kain (2,66%), kaca (2,39%), karet/kulit (2,12%), dll.' }];
+        let off = 0; const circ = 2 * Math.PI * 72;
+        const dn = donut.map((x, i) => { const l = x.v / 100 * circ, o = off; off += l; return `<circle cx="100" cy="100" r="72" fill="none" stroke="${x.c}" stroke-width="26" stroke-dashoffset="${-o}" style="--l:${l}px" onmouseenter="hl(${i})"/>` }).join('');
+        const fmt = v => String(v).replace('.', ',');
+        const logo = `<svg class="lg" viewBox="0 0 200 200" fill="none"><g class="orb"><circle cx="100" cy="100" r="90" stroke="#40916C" stroke-width="2" stroke-dasharray="6 8" opacity=".6"/><circle cx="100" cy="10" r="6" fill="#0E8A8F"/><circle cx="190" cy="100" r="5" fill="#40916C"/></g><path d="M98 20C68 36 56 70 72 98C86 76 92 48 98 20Z" fill="#40916C"/><path d="M98 20C93 52 80 78 72 98C92 104 116 90 126 66C132 48 118 28 98 20Z" fill="#0F5132"/><path d="M170 116C162 82 134 62 104 70C122 88 142 100 170 116Z" fill="#40916C"/><path d="M170 116C142 104 120 88 104 70C92 88 102 116 124 130C142 140 162 132 170 116Z" fill="#0F5132"/><path d="M36 138C64 156 96 146 108 118C84 126 62 132 36 138Z" fill="#40916C"/><path d="M36 138C62 126 86 120 108 118C102 98 78 84 56 92C38 98 30 118 36 138Z" fill="#0F5132"/></svg>`;
+        const mem = (n, nm, id, c) => C(`<div class="k" style="color:var(--l)">${n}</div><h3 style="color:var(--c);margin-top:.2rem">${nm}</h3><p class="sm">${id} • SIB-1C</p>`, '', `border-left:4px solid ${c}`);
+        const step = (n, ic, t, d, k = '') => C(`${B(ic, k)}<h3 style="margin-top:.7rem;font-size:13px">${t}</h3><p class="sm">${d}</p>`, '', 'position:relative');
+        const stage = (n, ic, t, w, d, o, k = '') => C(`<div class="row sb"><span class="pill ${k ? 't' : 'd'}">TAHAP ${n}</span><b style="color:var(--t);font-size:12px">${w}</b></div><div class="row" style="margin-top:.8rem">${B(ic, k)}<h3>${t}</h3></div><p class="sm" style="margin-top:.7rem">${d}</p><div class="sm" style="border-top:1px solid #e2e8f0;padding-top:.6rem;margin-top:.8rem;font-weight:700;color:var(--f)">Output: ${o}</div>`);
+        const post = (i, nm, tm, tag, tx, n, c) => C(`<div class="row sb"><div class="row"><div class="ib ${c}" style="width:38px;height:38px;border-radius:50%;font:800 11px Inter;animation:none">${i}</div><div><b style="font-size:12px">${nm}</b><div class="sm" style="margin:0">${tm}</div></div></div><span class="pill ${c == 't' ? 't' : ''}">${tag}</span></div><p style="font-size:12px;margin:.7rem 0;color:#334155">${tx}</p><button class="pill" style="border:1px solid #40916c44;cursor:pointer" onclick="lk(this,${n})">${I('heart')}<span style="width:12px;height:12px"></span>Apresiasi (<b>${n}</b>)</button>`);
+        const mk = (c, ic, k, t, d, pr, pt) => `<div class="card r mk" data-c="${c}"><div class="mi" ${c == 'kriya' ? 'style="background:linear-gradient(135deg,#5FC9C4,#0E8A8F)"' : ''}>${I(ic)}</div><span class="pill ${c == 'kriya' ? 't' : ''}">${k}</span><h3 style="margin-top:.5rem">${t}</h3><p class="sm">${d}</p><div class="row sb" style="border-top:1px solid #e2e8f0;margin-top:.8rem;padding-top:.6rem"><b class="d" style="color:var(--f)">${pr}</b><span class="sm" style="color:var(--l);font-weight:700">Tukar ${pt} Poin</span></div></div>`;
+        const fut = [
+            { i: 'camera', t: 'Verifikasi Pemilahan Berbasis AI (Computer Vision)', d: 'Pengguna memindai sampah terpilah lewat kamera ponsel. Model Computer Vision mengenali material (organik, PET, HDPE, kertas) dan memvalidasi kelayakan poin sebelum disetor.', m: 'Mencegah kecurangan & mempercepat verifikasi kolektor zonasi.' },
+            { i: 'cloud', t: 'Pencatat Jejak Karbon (Carbon Footprint Tracker)', d: 'Setiap kilogram sampah organik yang dikomposkan dan plastik yang didaur ulang dikonversi otomatis menjadi pengurangan emisi metana (CH₄) dan CO₂ ekuivalen pada profil pengguna.', m: 'Visualisasi kontribusi iklim individu & tingkat RT/RW.' },
+            { i: 'chart', t: 'Dasbor Analitik Wilayah Bagi Pemerintah (DLH)', d: 'Pemetaan real-time volume sampah terpilah per kelurahan, tingkat partisipasi warga, serta proyeksi penurunan beban residu menuju TPA untuk kebijakan berbasis data.', m: 'Mendukung target pengelolaan sampah nasional 100% pada 2029.' },
+            { i: 'trash', t: 'Tempat Sampah Pintar Berbasis IoT (Smart Bin)', d: 'Sensor ultrasonik dan timbangan digital pada drop-box komunal memantau kapasitas secara otomatis dan memberi notifikasi penjemputan ke kolektor zonasi.', m: 'Optimalisasi rute angkut & pencegahan penumpukan liar.' }];
+
+        const slides = [
+            ['Judul & Identitas Tim', `<div class="sp"><div class="col"><span class="pill r">${I('leaf')} Program Kreativitas Mahasiswa — Gagasan Futuristik (PKM-GFT)</span>
+<h1 class="r" style="font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;line-height:1.05"><span class="gt">BINNOVATE</span></h1>
+<p class="r d" style="font-weight:700;color:var(--s);font-size:clamp(1rem,1.6vw,1.2rem)">Platform Digital Terpadu Berbasis Gamifikasi dan Marketplace Daur Ulang untuk Mewujudkan Pemilahan Sampah dari Hulu dan Pengurangan Beban TPA di Indonesia</p>
+
+<div class="r row"><span class="pill d">POLITEKNIK NEGERI MALANG</span><b style="color:#475569">Tahun 2026</b></div></div>
+<div class="hero r"><div class="bgc"></div>${logo}<div class="chip ib" style="top:6%;right:4%">${I('recycle')}</div><div class="chip ib t" style="bottom:10%;right:0;animation-delay:-1s">${I('coin')}</div><div class="chip ib s" style="bottom:8%;left:2%;animation-delay:-2s">${I('leaf')}</div></div></div><div class="mr">${mem('Ketua / Anggota 1', 'Athalla Khosyi Q.Q', '264107060045', '#0F5132')}${mem('Anggota 2', 'Wilapa Fakhrusysyakirin', '264107060046', '#2D6A4F')}${mem('Anggota 3', 'M Zahrul Wildan', '264107060097', '#40916C')}</div>`],
+
+            ['Krisis Sampah Nasional', `${H('01 • Latar Belakang & Urgensi', 'Krisis Timbulan Sampah Nasional', 'Data SIPSN — Kementerian Lingkungan Hidup, 2025')}
+<div class="g" style="--m:260px">
+${C(`<div class="row sb"><span class="pill">Total Timbulan</span>${B('trash')}</div><div class="big" style="margin-top:1rem">${N(32.6, 1)} <small style="font-size:1rem">Juta Ton</small></div><p class="sm">Volume sampah yang dihasilkan di seluruh Indonesia setiap tahun.</p><div class="bar"><i style="--w:100%"></i></div>`)}
+${C(`<div class="row sb"><span class="pill t">Belum Terkelola</span>${B('alert', 't')}</div><div class="big" style="margin-top:1rem;color:var(--t)">${N(40.34, 2)}%</div><p class="sm">Atau lebih dari <b>13 Juta Ton/tahun</b> sampah tidak terkelola dengan baik.</p><div class="bar"><i style="--w:40.34%;background:var(--t)"></i></div>`)}
+${C(`<span class="pill">Dampak Ekologis</span>${[['alert', 'Pencemaran Tanah', 'Mikroplastik & lindi merusak kesuburan tanah', 't'], ['drop', 'Pencemaran Air', 'Kontaminasi sungai & air tanah warga', ''], ['wind', 'Emisi & Udara', 'Gas metana (CH₄) & bau di permukiman', 's']].map(x => `<div class="row" style="margin-top:.7rem">${B(x[0], x[3])}<div><b style="font-size:12px">${x[1]}</b><div class="sm" style="margin:0">${x[2]}</div></div></div>`).join('')}`)}
+</div>`],
+
+            ['Komposisi Sampah Rumah Tangga', `<div class="sp"><div class="col">${H('02 • Sumber Utama Hulu', 'Dominasi Sektor Rumah Tangga')}
+${C(`<div class="k" style="color:#a7f3d0">Kontribusi Rumah Tangga Nasional</div><div class="big" style="color:#fff;margin:.3rem 0">${N(50.8, 1)}%</div><p style="font-size:12px;opacity:.9">Lebih dari separuh timbulan sampah Indonesia berasal langsung dari konsumsi rumah tangga sehari-hari.</p>`, '', 'background:linear-gradient(135deg,var(--f),var(--s));color:#fff')}
+${C(`<b style="font-size:11px;color:var(--f)">ARAHKAN KURSOR KE GRAFIK:</b><p id="tip" class="sm" style="color:var(--c)"><b>Sisa Makanan (37,9%):</b> ${donut[0].d}</p>`)}</div>
+${C(`<div class="row" style="justify-content:space-around;flex-wrap:wrap;gap:1rem"><div style="position:relative"><svg class="dn" viewBox="0 0 200 200">${dn}</svg><div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center"><div class="d" id="dv" style="font-size:1.6rem;font-weight:800;color:var(--f)">37,9%</div><div id="dnm" style="font-size:11px;color:var(--s);font-weight:600">Sisa Makanan</div></div></div><div style="min-width:210px">${donut.map((x, i) => `<div class="li" onmouseenter="hl(${i})"><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${x.c};margin-right:.4rem"></i>${x.n}</span><b>${fmt(x.v)}%</b></div>`).join('')}</div></div>`)}</div>`],
+
+            ['Dampak Pencampuran & Potensi Ekonomi', `${H('03 • Hilangnya Peluang Ekonomi Sirkular', 'Sampah Tercampur vs. Terpilah dari Hulu')}
+<div class="g" style="--m:380px">
+${C(`<div class="row sb"><span class="pill t">KONDISI SAAT INI (TERCAMPUR)</span><b style="color:var(--t);font-size:11px">Nilai Ekonomi Hilang</b></div>${IM('Garbage dump at Uyo.jpg', 'Sampah tercampur di lokasi pembuangan', 120)}<div class="row" style="margin:1rem 0">${B('trash', 't')}<div class="sm" style="color:#475569;margin:0"><b style="font-size:13px;color:var(--c)">Organik & Plastik Bercampur</b><br>• Plastik terkontaminasi sisa makanan, nilai jual turun drastis.<br>• Organik membusuk tanpa diolah jadi kompos.<br>• Semua menumpuk jadi beban residu di TPA.</div></div><div class="row sb card" style="padding:.7rem"><span class="sm" style="margin:0">Kerugian Pemborosan Pangan:</span><b class="d" style="color:var(--t)">Rp213 – 551 Triliun/thn</b></div>`, '', 'border:2px solid #8FD9D6;background:#effaf9')}
+${C(`<div class="row sb"><span class="pill">SOLUSI BINNOVATE (TERPILAH)</span><b style="color:var(--f);font-size:11px">Ekonomi Sirkular Aktif</b></div>${IM('Sorted waste containers in Derendingen.jpg', 'Wadah sampah terpilah', 120)}<div class="row" style="margin:1rem 0">${B('recycle')}<div class="sm" style="color:#475569;margin:0"><b style="font-size:13px;color:var(--f)">Pemilahan Sejak dari Rumah</b><br>• Plastik bersih terserap maksimal industri daur ulang.<br>• Sisa makanan diolah jadi pupuk kompos bernilai jual.<br>• Hanya residu sejati yang dikirim ke TPA.</div></div><div class="row sb" style="background:var(--f);color:#fff;padding:.7rem 1rem;border-radius:.9rem"><span style="font-size:12px">Potensi Ekonomi Pupuk Kompos:</span><b class="d" style="font-size:1.1rem">Rp${N(18.7, 1)} Triliun/thn</b></div>`, '', 'border:2px solid #74C69D')}
+</div>`],
+
+            ['Kondisi Kritis TPA', `<div class="sp"><div class="col">${H('04 • Beban Hilir & Kesehatan Warga', 'Darurat TPA Open Dumping')}
+<div class="g" style="--m:170px;margin:0">${C(`<div class="big" style="color:var(--t);font-size:2rem">${N(343)} / 550</div><p class="sm" style="color:var(--c);font-weight:600">TPA masih <i>open dumping</i>.</p>`, '', 'border-left:4px solid var(--t)')}${C(`<div class="big" style="font-size:2rem">${N(246)} TPA</div><p class="sm" style="color:var(--c);font-weight:600">Ditutup/direvitalisasi hingga Okt 2025 demi target 100% kelola 2029.</p>`, '', 'border-left:4px solid var(--f)')}</div>
+${C(`<h3>Mengapa Revitalisasi Hilir Saja Tidak Cukup?</h3><p class="sm" style="color:#475569">Penutupan TPA tanpa perubahan perilaku di hulu hanya memindahkan lokasi penumpukan. Pemilahan di rumah tangga adalah kunci agar hanya residu yang berakhir di TPA.</p>`)}</div>
+${C(`${IM('Trash Landfill.jpg', 'Tumpukan sampah di TPA', 110)}<svg viewBox="0 0 360 230" style="width:100%"><rect width="360" height="230" rx="16" fill="#F1F5F9"/><path d="M0 60H360M0 120H360M0 180H360M90 0V230M180 0V230M270 0V230" stroke="#E2E8F0"/><circle cx="180" cy="115" r="45" fill="#0E8A8F" fill-opacity=".2" class="rr"/><circle cx="180" cy="115" r="45" fill="#0E8A8F" fill-opacity=".2" class="rr rr2"/><circle cx="180" cy="115" r="88" fill="none" stroke="#0E8A8F" stroke-width="2" class="fw"/><path d="M145 132L168 95L182 108L196 90L215 132H145Z" fill="#64748B"/><circle cx="180" cy="115" r="6" fill="#D9F2F1"/><rect x="122" y="142" width="116" height="22" rx="11" fill="#334155"/><text x="180" y="156" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">TPA OPEN DUMPING</text><rect x="85" y="14" width="190" height="22" rx="11" fill="#D9F2F1" stroke="#0E8A8F"/><text x="180" y="28" text-anchor="middle" fill="#0B5F63" font-size="10" font-weight="bold">Radius Dampak Kesehatan: 3–5 km</text></svg><p class="sm" style="text-align:center">Ilustrasi zona risiko pencemaran udara, air lindi, dan gangguan kesehatan di sekitar TPA terbuka.</p>`)}</div>`],
+
+            ['Evaluasi Solusi Eksisting', `${H('05 • Analisis Celah Inovasi', 'Mengapa Solusi yang Ada Belum Terintegrasi?')}
+${C(`<div style="overflow-x:auto"><table><tr><th>Pendekatan / Platform</th><th>Fokus Utama</th><th>Keterbatasan (Gap)</th><th>Edukasi</th><th>Gamifikasi</th><th>Marketplace</th></tr>
+<tr><td><b>Bank Sampah Digital</b><br><span class="sm">BankSampah.id, Rekosistem, Gringgo</span></td><td>Tabungan sampah & pelacakan transaksi</td><td>Minim edukasi interaktif & tanpa etalase produk olahan</td><td style="color:var(--t);font-weight:700">Terbatas</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td><b>Aplikasi Rantai Pasok</b><br><span class="sm">Octopus</span></td><td>Penjemputan & logistik bahan mentah</td><td>Belum menyentuh komunitas & pasar produk jadi UMKM</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td><b>Penyuluhan Tatap Muka</b><br><span class="sm">RT/RW & Sekolah</span></td><td>Sosialisasi & pelatihan komposting</td><td>Satu arah, jangkauan sempit, kurang relevan bagi generasi digital</td><td>${I('check')}</td><td class="no">—</td><td class="no">—</td></tr>
+<tr class="me"><td>BINNOVATE (Gagasan Kami)</td><td>Ekosistem terpadu hulu ke hilir berbasis web</td><td>Menyatukan edukasi, gamifikasi, komunitas & marketplace UMKM</td><td>${I('check')} Interaktif</td><td>${I('check')} Poin & Rank</td><td>${I('check')} Produk Olahan</td></tr></table></div>`, '', 'padding:0;overflow:hidden;margin-top:1.2rem')}`],
+
+            ['Tujuan Utama Binnovate', `${H('06 • Sasaran Strategis', 'Empat Tujuan Utama Pengembangan Binnovate')}
+<div class="g" style="--m:220px">${IC('recycle', 'Menekan Beban Residu TPA', 'Menyalurkan sampah terpilah ke kolektor lokal & industri daur ulang sesuai zonasi sehingga hanya residu yang masuk TPA.')}${IC('target', 'Ketepatan Pemilahan Hulu', 'Membekali rumah tangga & pelaku usaha panduan memisahkan organik dan anorganik lewat Video Tutorial & Post.', 's')}${IC('star', 'Motivasi & Keterlibatan Aktif', 'Pengalaman memilah yang menyenangkan dan bernilai tambah lewat Leaderboard serta poin reward.')}${IC('coin', 'Ekonomi Sirkular Berkelanjutan', 'Mempertemukan warga, UMKM daur ulang, dan mitra industri dalam fitur Berjualan agar olahan sampah bernilai ekonomi.', 't')}</div>`],
+
+            ['Manfaat Bagi Masyarakat & UMKM', `${H('07 • Dampak Multi-Pihak', 'Manfaat Nyata Ekosistem Binnovate', 'Sinergi digital yang menghubungkan kebiasaan harian warga dengan kebutuhan bahan baku UMKM kreatif serta kebersihan lingkungan.')}
+<div class="g" style="--m:230px">${IC('users', 'Panduan Digital Praktis', 'Memudahkan warga mengelola dan memilah sampah lewat tutorial visual dan layanan digital yang intuitif.')}${IC('wind', 'Lingkungan Bersih & Bebas Bau', 'Mengurangi tumpukan dan bau menyengat akibat pencampuran sampah basah dan kering di rumah.', 's')}${IC('building', 'Mitigasi Beban TPA', 'Menekan timbunan sampah ke TPA sekaligus menurunkan pencemaran di radius sekitar TPA.')}${IC('shop', 'Akselerasi UMKM', 'Membantu pengrajin daur ulang memperoleh material terpilah berkualitas serta kanal penjualan khusus.', 't')}</div><div class="g" style="--m:300px">${IM('TriagemDeLixo.jpg', 'Pemilahan sampah dari sumbernya', 120)}${IM('Compost heap at Balubal high school (3172333308).jpg', 'Pengomposan sampah organik', 120)}</div>`],
+
+            ['Memperkenalkan Binnovate', `<div class="sp"><div class="col">${H('08 • Gagasan Baru yang Ditawarkan', 'Binnovate: Satu Platform, Empat Solusi Terpadu', 'Platform berbasis website yang menjembatani pengelolaan sampah dari hulu ke hilir agar memilah menjadi mudah, menyenangkan, dan bernilai ekonomis.')}
+<div class="g" style="grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1.2rem 0 0">${[['play', 'Video Tutorial & Kuis', ''], ['star', 'Leaderboard Poin', 's'], ['chat', 'Post Komunitas', ''], ['shop', 'Berjualan', 't']].map(x => `<div class="card r" style="padding:.8rem .3rem;text-align:center"><div style="display:flex;justify-content:center;margin-bottom:.45rem">${B(x[0], x[2])}</div><b style="font-size:11px;line-height:1.2;display:block">${x[1]}</b></div>`).join('')}</div></div>
+${C(`<div class="row sb" style="background:#1e293b;margin:-1.15rem -1.15rem 1rem;padding:.6rem 1rem;border-radius:1.2rem 1.2rem 0 0;color:#94a3b8;font-size:10px"><span>● ● ●</span><span>binnovate.id/dashboard</span><b style="color:#34d399">● ONLINE</b></div><div class="row sb card" style="padding:.8rem"><div><div class="sm" style="margin:0">Selamat Datang, Warga Hijau!</div><b class="d" style="color:var(--f)">Zona Kelurahan Pandanwangi • Peringkat #3</b></div><span class="pill">1.450 Poin</span></div><div class="g" style="grid-template-columns:repeat(4,1fr);gap:.6rem;text-align:center">${[['play', 'Tutorial', '12 Modul Kuis', ''], ['star', 'Leaderboard', 'Tukar Insentif', 's'], ['chat', 'Post', 'Komunitas RT/RW', ''], ['shop', 'Berjualan', 'Kompos & Kriya', 't']].map(x => `<div class="card" style="padding:.7rem"><div class="ib ${x[3]}" style="margin:auto;width:38px;height:38px">${I(x[0])}</div><b style="font-size:12px;display:block;margin-top:.4rem">${x[1]}</b><span class="sm">${x[2]}</span></div>`).join('')}</div>`, '', 'background:#f8faf7')}</div>`],
+
+            ['Empat Pilar Ilmiah Binnovate', `${H('09 • Landasan Konseptual', 'Empat Pilar Ilmiah Arsitektur Binnovate', 'Dirancang berdasarkan pendekatan perubahan perilaku masyarakat dan efisiensi rantai pasok sirkular.')}
+<div class="g" style="--m:420px">${[['bolt', 'P1', 'Umpan Balik Langsung Berbasis Gamifikasi', 'Koreksi instan pada kuis serta konversi setoran menjadi poin reward real-time untuk membentuk kebiasaan baru yang konsisten.', ''], ['users', 'P2', 'Penguatan Norma Sosial Melalui Komunitas', 'Visibilitas aksi hijau warga (fitur Post) menciptakan norma moral positif sehingga memilah menjadi budaya kolektif.', 's'], ['coin', 'P3', 'Pemberian Insentif Ekonomi Sirkular', 'Menjamin nilai finansial nyata bagi warga dan UMKM lewat penukaran poin serta penjualan kompos dan produk daur ulang.', 't'], ['truck', 'P4', 'Integrasi Rantai Pasok Berbasis Zonasi', 'Menghubungkan rumah tangga dengan kolektor lokal atau Bank Sampah terdekat agar distribusi ke industri efisien.', '']].map(x => C(`<div class="row" style="align-items:flex-start">${B(x[0], x[4])}<div><h3>${x[2]}</h3><p class="sm">${x[3]}</p></div></div>`)).join('')}</div>`],
+
+            ['Alur Kerja Sistem Hulu ke Hilir', `${H('10 • Arsitektur End-to-End', 'Alur Kerja Sistem Terpadu Hulu ke Hilir')}
+<div class="g" style="--m:230px">${[['play', 'Video Tutorial & Kuis', 'Pengguna mempelajari teknik pemilahan & menjawab kuis interaktif.', ''], ['trash', 'Pemilahan di Rumah', 'Memisahkan sampah organik & anorganik dari sumbernya.', 's'], ['truck', 'Setor Berbasis Zonasi', 'Menyetor sampah terpilah ke kolektor lokal atau Bank Sampah terdekat.', ''], ['check', 'Verifikasi & Poin Reward', 'Setoran diverifikasi lalu dikonversi menjadi poin.', 's'], ['star', 'Pemeringkatan Leaderboard', 'Akumulasi poin memperbarui peringkat & dapat ditukar insentif.', ''], ['shop', 'Marketplace Berjualan', 'Transaksi kompos & kerajinan daur ulang karya warga/UMKM.', 't'], ['chat', 'Berbagi di Komunitas', 'Dokumentasi progres aksi hijau & saling apresiasi.', ''], ['recycle', 'Bahan Baku Industri & Min. TPA', 'Material terserap industri daur ulang; hanya residu sejati ke TPA.', 's']].map((x, i) => step(String(i + 1).padStart(2, '0'), x[0], x[1], x[2], x[3])).join('')}</div>`],
+
+            ['Fitur 1: Video Tutorial & Kuis', `<div class="sp"><div class="col">${H('11 • Fitur Utama 1', 'Video Tutorial & Kuis Seketika', 'Panduan visual pemilahan dan pengomposan rumah tangga dengan kuis interaktif berumpan balik instan.')}
+${C(`<b style="font-size:11px;color:var(--f)">DAMPAK ILMIAH UMPAN BALIK LANGSUNG</b><div class="row sb sm" style="margin-top:.7rem"><span>Sebelum Umpan Balik Instan</span><b>69%</b></div><div class="bar"><i style="--w:69%;background:#94a3b8"></i></div><div class="row sb sm" style="margin-top:.6rem;color:var(--f)"><b>Setelah Kuis & Koreksi Seketika</b><b>84% (+15%)</b></div><div class="bar"><i style="--w:84%"></i></div>`)}${IM('Recycling Bins, Cheltenham, UK.jpg', 'Tempat sampah terpisah per jenis', 120)}</div>
+${C(`<div class="row sb"><span class="pill">${I('play')} COBA KUIS</span><span class="pill" id="qs">Poin Edukasi: 0</span></div><div class="card" style="margin:.9rem 0;background:#f1f5f9"><p class="sm">Studi Kasus Pemilahan Harian:</p><h3 style="color:var(--c)">Wadah plastik bekas makanan masih berminyak dan bersisa saus. Kategori mana yang paling tepat?</h3></div><div class="g" style="--m:150px;margin:0"><button class="btn" onclick="aq('o',this)"><b>A. Tong Organik</b><span>Langsung campur ke kompos</span></button><button class="btn" onclick="aq('b',this)"><b>B. Bilas → Anorganik</b><span>Bersihkan dulu lalu setor plastik</span></button><button class="btn" onclick="aq('c',this)"><b>C. Langsung ke TPA</b><span>Buang bersama sampah basah</span></button></div><div id="qf" class="hid card" style="margin-top:.9rem;font-size:12px"></div>`, '', 'border:2px solid #40916c55')}</div>`],
+
+            ['Fitur 2: Leaderboard & Poin Reward', `<div class="sp"><div class="col">${H('12 • Fitur Utama 2', 'Leaderboard & Sistem Poin Reward', 'Motivasi jangka panjang lewat kompetisi sehat antarwarga berbasis poin terverifikasi dari edukasi dan setoran sampah terpilah.')}
+${C(`<b style="font-size:12px;color:var(--f)">Uji Simulasi Setor Sampah Terpilah:</b><button class="cta" style="margin:.7rem 0" onclick="bu()">+ Simulasikan Verifikasi Setoran (+350 Poin)</button><p class="sm">Poin dapat ditukar voucher sembako, token listrik, atau produk UMKM di marketplace.</p>`)}</div>
+${C(`<div class="row sb"><h3 class="d" style="font-size:16px">Papan Peringkat Zona Kelurahan</h3><span class="pill">Bulan Ini</span></div><div id="lb"></div>`)}</div>`],
+
+            ['Fitur 3: Post Komunitas Hijau', `<div class="sp"><div class="col">${H('13 • Fitur Utama 3', 'Post: Ruang Penguatan Norma Sosial', 'Warga mendokumentasikan progres pemilahan, berbagi tips komposting, dan mengampanyekan aksi hijau agar tercipta apresiasi bersama.')}${C(`<div class="row">${B('users', 's')}<div><b style="color:var(--f)">Efek Psikologis Visibilitas Sosial</b><p class="sm">Ketika warga melihat tetangga aktif memilah, aktivitas ini tidak lagi merepotkan, melainkan menjadi kebanggaan bersama.</p></div></div>`)}</div>
+<div class="col">${post('RW', 'Ibu Ratna Wulandari • RT 04 / RW 02', '15 menit lalu • #PilahDariRumah', 'Terverifikasi', '"Alhamdulillah minggu ke-3 konsisten memisahkan sisa sayur dapur ke komposter dan botol plastik bersih untuk Bank Sampah RW. Bau dapur hilang total!"', 24, '')}${post('KT', 'Karang Taruna Hijau • Kelurahan Sukun', '2 jam lalu • #AksiZonasi', 'Aksi Kolektif', '"Hari ini terkumpul 145 kg plastik PET terpilah dari 42 rumah warga dan langsung disalurkan ke mitra UMKM pengrajin daur ulang!"', 41, 't')}</div></div>`],
+
+            ['Fitur 4: Marketplace Berjualan', `<div class="row sb" style="flex-wrap:wrap">${H('14 • Fitur Utama 4', 'Berjualan: Marketplace Ekonomi Sirkular')}<div class="row r" id="mf">${[['all', 'Semua Produk'], ['kompos', 'Pupuk Kompos'], ['kriya', 'Kerajinan Daur Ulang']].map((x, i) => `<button class="tab ${i ? '' : 'a'}" style="width:auto;margin:0" onclick="fm('${x[0]}',this)">${x[1]}</button>`).join('')}</div></div>
+<div class="g" id="mg" style="--m:240px">${mk('kompos', 'leaf', 'Pupuk Kompos', 'Kompos Organik Padat 5 kg', 'Olahan sisa makanan rumah tangga terpilah oleh Kelompok Tani Kota Malang.', 'Rp15.000', 300)}${mk('kriya', 'shop', 'Kerajinan Daur Ulang', 'Tas Anyam Kemasan Kopi', 'Karya UMKM pengrajin lokal dari limbah plastik multilayer bersih.', 'Rp45.000', 900)}${mk('kriya', 'recycle', 'Kerajinan Daur Ulang', 'Pot Tanaman Eco-Brick HDPE', 'Cetak ulang tutup botol plastik HDPE terpilah yang tahan cuaca.', 'Rp28.000', 550)}</div>`],
+
+            ['Pengembangan Futuristik Lanjutan', `<div class="sp"><div class="col">${H('15 • Visi Jangka Panjang (PKM-GFT)', 'Peta Jalan Pengembangan Futuristik', 'Klik setiap modul untuk melihat integrasi masa depan Binnovate:')}<div class="r">${fut.map((x, i) => `<button class="tab ${i ? '' : 'a'}" onclick="ft(${i},this)">${I(x.i)}0${i + 1}. ${x.t}</button>`).join('')}</div></div>${C('', '', 'min-height:280px;border:2px solid #0f513226').replace('class="card r', 'id="fd" class="card r')}</div>`],
+
+            ['Pihak-Pihak yang Dipertimbangkan', `${H('16 • Kolaborasi Ekosistem', 'Pihak-Pihak yang Dipertimbangkan (Stakeholders)')}
+<div class="g" style="--m:290px">${IC('building', 'Dinas Lingkungan Hidup (DLH) & Kementerian', 'Memberi arahan kebijakan pengelolaan sampah rumah tangga, memvalidasi klasifikasi sampah pada materi edukasi, dan mendukung replikasi lintas wilayah.')}${IC('users', 'Pengurus RT/RW/Kelurahan & Bank Sampah', 'Mitra implementasi akar rumput untuk menyosialisasikan Binnovate dan menghubungkan pemilahan warga dengan sistem pengumpulan zonasi.', 's')}${IC('code', 'Tim Pengembang Teknologi & Kreator Edukasi', 'Merancang antarmuka web ramah semua usia serta memproduksi ilustrasi dan video edukasi singkat yang aplikatif.', 't')}</div>`],
+
+            ['Langkah Strategis Fase 1 (Tahap 1-3)', `<div class="row sb" style="flex-wrap:wrap">${H('17 • Rencana Implementasi (Bagian 1)', 'Langkah Strategis: Riset, Desain & Konten')}<span class="pill r">Fase Persiapan & Pembangunan</span></div>
+<div class="g" style="--m:290px">${stage(1, 'search', 'Survei Lapangan & Identifikasi Kendala', '1 Minggu', 'Observasi langsung ke permukiman untuk memetakan hambatan teknis dan perilaku warga dalam memilah sampah.', 'Peta Kebutuhan Pengguna')}${stage(2, 'code', 'Desain UI/UX & Pengembangan Sistem Web', '1 Bulan', 'Merancang antarmuka ramah pengguna dan membangun empat modul inti (Tutorial, Leaderboard, Post, Berjualan).', 'Prototipe Web Terintegrasi')}${stage(3, 'palette', 'Produksi Ilustrasi & Video Tutorial', '1 Minggu', 'Menyusun panduan visual pemilahan praktis dan video singkat yang mudah dipahami berbagai usia.', 'Paket Modul Edukasi & Kuis')}</div>`],
+
+            ['Langkah Strategis Fase 2 (Tahap 4-6)', `<div class="row sb" style="flex-wrap:wrap">${H('18 • Rencana Implementasi (Bagian 2)', 'Langkah Strategis: Uji Coba, Rilis & Evaluasi')}<span class="pill d r">Total Estimasi: 3–4 Bulan</span></div>
+<div class="g" style="--m:290px">${stage(4, 'users', 'Uji Coba Warga & Bank Sampah', '2 Minggu', 'Implementasi terbatas bersama warga dan pengurus Bank Sampah untuk menguji alur setoran, verifikasi poin, dan kegunaan sistem.', 'Validasi Lapangan & Perbaikan')}${stage(5, 'rocket', 'Peluncuran & Kampanye Kolaboratif', '1 Minggu', 'Merilis Binnovate bersama kelurahan, karang taruna, komunitas peduli lingkungan, dan kampanye media sosial.', 'Adopsi Pengguna Aktif')}${stage(6, 'chart', 'Pemeliharaan & Analisis Perubahan Perilaku', '1 Bulan', 'Mengukur konsistensi pemilahan warga, memperbarui konten edukasi, serta menjaga performa dan keamanan sistem.', 'Laporan Dampak & Keberlanjutan', 't')}</div>`],
+
+            ['Kesimpulan & Penutup', `<div class="col" style="text-align:center;max-width:880px;margin:auto">
+<h2 class="r" style="font-size:clamp(1.8rem,4.2vw,3rem)"><span class="gt">Mengubah Sampah Rumah Tangga Menjadi Kebiasaan Baik & Nilai Ekonomi Sirkular</span></h2>
+<p class="p r" style="font-size:14px">Melalui integrasi <b>Video Tutorial & Kuis</b>, <b>Leaderboard</b>, <b>Post Komunitas</b>, dan <b>Marketplace Berjualan</b>, Binnovate menjembatani aksi pilah sampah dari rumah agar beban TPA berkurang dan kesejahteraan UMKM lokal bertumbuh.</p>
+<div class="row r" style="justify-content:center;gap:1rem">${B('play')}${B('star', 's')}${B('chat')}${B('shop', 't')}</div>
+${C(`<div class="k" style="color:#a7f3d0">Terima Kasih Atas Perhatiannya</div><div class="d" style="font-size:1.6rem;font-weight:800;margin:.2rem 0">Sesi Diskusi & Tanya Jawab</div><p style="font-size:12px;opacity:.9">Tim PKM-GFT Binnovate • Politeknik Negeri Malang (2026)</p>`, '', 'background:linear-gradient(120deg,var(--f),var(--s),var(--l));color:#fff;text-align:center')}</div>`]
+        ];
+
+        // ===== ENGINE =====
+        const S = document.getElementById('stage');
+        S.innerHTML = slides.map(s => `<section class="slide after"><div class="w">${s[1]}</div></section>`).join('');
+        const el = [...S.children], T = el.length; let cur = 0;
+        el.forEach(s => s.querySelectorAll('.r').forEach((x, i) => x.style.setProperty('--d', (i * .09) + 's')));
+        document.getElementById('gc').innerHTML = slides.map((s, i) => `<div onclick="go(${i});tg()"><b>SLIDE ${String(i + 1).padStart(2, '0')}</b><p style="font-size:12px;font-weight:600;margin-top:.3rem">${s[0]}</p></div>`).join('');
+        function count(s) { s.querySelectorAll('.n').forEach(e => { const t = +e.dataset.t, d = +e.dataset.d, t0 = performance.now(); (function f(n) { const p = Math.min((n - t0) / 1300, 1), v = t * (1 - Math.pow(1 - p, 3)); e.textContent = v.toFixed(d).replace('.', ','); if (p < 1) requestAnimationFrame(f) })(t0) }) }
+        function go(n) {
+            if (n < 0 || n >= T) return; cur = n; el.forEach((s, i) => s.className = 'slide ' + (i < n ? 'before' : i > n ? 'after' : 'on')); count(el[n]);
+            pg.style.width = (n + 1) / T * 100 + '%'; ct.textContent = `${String(n + 1).padStart(2, '0')} / ${T}`; tt.textContent = slides[n][0]; pv.disabled = n == 0; nx_.disabled = n == T - 1
+        }
+        const nx_ = document.getElementById('nx'), pv = document.getElementById('pv'), pg = document.getElementById('pg'), ct = document.getElementById('ct'), tt = document.getElementById('tt');
+        const nx = () => go(cur + 1), pr = () => go(cur - 1);
+        const tg = () => document.getElementById('gm').classList.toggle('o');
+        const fs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { });
+        document.addEventListener('keydown', e => { const k = e.key; if (k == 'ArrowRight' || k == ' ') { e.preventDefault(); nx() } else if (k == 'ArrowLeft') { e.preventDefault(); pr() } else if (k == 'Home') go(0); else if (k == 'End') go(T - 1); else if (k.toLowerCase() == 'g') tg(); else if (k.toLowerCase() == 'f') fs(); else if (k == 'Escape') document.getElementById('gm').classList.remove('o') });
+        let tx = 0; document.addEventListener('touchstart', e => tx = e.changedTouches[0].screenX);
+        document.addEventListener('touchend', e => { const d = tx - e.changedTouches[0].screenX; if (Math.abs(d) > 50) d > 0 ? nx() : pr() });
+
+        // ===== INTERACTIONS =====
+        function hl(i) { const x = donut[i]; dv.textContent = fmt(x.v) + '%'; dnm.textContent = x.n; tip.innerHTML = `<b>${x.n} (${fmt(x.v)}%):</b> ${x.d}` }
+        function aq(c, b) {
+            const f = document.getElementById('qf'); f.classList.remove('hid');
+            if (c == 'b') { f.style.background = '#ecfdf5'; f.innerHTML = '<b>✓ Tepat sekali! (+100 Poin Edukasi)</b> — Membilas sisa saus/minyak menjaga kualitas plastik agar tetap bernilai tinggi bagi industri daur ulang.'; document.getElementById('qs').textContent = 'Poin Edukasi: +100'; b.classList.add('pop') }
+            else { f.style.background = '#effaf9'; f.innerHTML = '<b>↻ Koreksi seketika:</b> Wadah plastik tidak terurai di kompos dan sayang jika dibuang ke TPA. Bilas sebentar lalu masukkan ke kategori <b>Anorganik</b>!'; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake') }
+        }
+        let rk = [['Keluarga Budi Santoso (RT 02)', 1820, 0], ['Siti Aminah (RT 05)', 1640, 0], ['Anda — Warga Hijau (RT 04)', 1450, 1], ['Dedi Kurniawan (RT 01)', 1290, 0]], fl = 0;
+        function rl() { document.getElementById('lb').innerHTML = [...rk].sort((a, b) => b[1] - a[1]).map((r, i) => `<div class="lb ${r[2] ? 'me' : ''} ${r[2] && fl ? 'fl' : ''}"><div class="row"><span class="rk" style="${i == 0 ? 'background:var(--t)' : ''}">#${i + 1}</span><span style="font-size:12px">${r[0]}</span></div><b class="d" style="color:var(--f)">${r[1].toLocaleString('id-ID')} Poin</b></div>`).join('') }
+        function bu() { rk.find(r => r[2])[1] += 350; fl = 1; rl() }
+        function lk(b, n) { const o = b.dataset.l == '1'; b.dataset.l = o ? '0' : '1'; b.querySelector('b').textContent = o ? n : n + 1; b.style.background = o ? '' : 'var(--f)'; b.style.color = o ? '' : '#fff'; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop') }
+        function fm(c, b) { document.querySelectorAll('#mf .tab').forEach(x => x.classList.remove('a')); b.classList.add('a'); document.querySelectorAll('.mk').forEach(x => { x.classList.toggle('hid', c != 'all' && x.dataset.c != c) }) }
+        function ft(i, b) {
+            document.querySelectorAll('.tab').forEach(x => { if (x.parentElement == b.parentElement) x.classList.remove('a') }); b.classList.add('a'); const m = fut[i], f = document.getElementById('fd');
+            f.innerHTML = `<div><span class="pill">MODUL FUTURISTIK 0${i + 1}</span><div class="row" style="margin:1rem 0">${B(m.i, i == 3 ? 't' : '')}<h3 class="d" style="font-size:19px">${m.t}</h3></div><p class="sm" style="font-size:13px;color:#475569">${m.d}</p></div><div class="card" style="background:#f8faf7;margin-top:1rem;font-size:12px;font-weight:700;color:var(--f)">Dampak Strategis: ${m.m}</div>`; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = 'rev .6s backwards'
+        }
+        ft(0, document.querySelector('#fd').closest('.slide').querySelector('.tab')); rl();
+        document.addEventListener('mousemove', e => { const c = e.target.closest && e.target.closest('.card'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg'); c.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 8 + 'deg') });
+        document.addEventListener('mouseout', e => { const c = e.target.closest && e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg') } });
+
+        // ===== FLOATING LEAF PARTICLES =====
+        const cv = document.getElementById('bg'), cx = cv.getContext('2d');
+        function rs() { cv.width = innerWidth; cv.height = innerHeight } rs(); addEventListener('resize', rs);
+        const P = Array.from({ length: 26 }, (_, i) => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, s: 8 + Math.random() * 16, v: .25 + Math.random() * .5, r: Math.random() * 6, w: (Math.random() - .5) * .012, c: ['#40916C', '#0F5132', '#74C69D', '#0E8A8F'][i % 4] }));
+        (function a() {
+            cx.clearRect(0, 0, cv.width, cv.height); P.forEach(p => {
+                p.y -= p.v; p.r += p.w; p.x += Math.sin(p.y / 60) * .4; if (p.y < -30) { p.y = cv.height + 30; p.x = Math.random() * cv.width }
+                cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.globalAlpha = .14; cx.fillStyle = p.c; cx.beginPath(); cx.moveTo(0, -p.s); cx.quadraticCurveTo(p.s * .8, 0, 0, p.s); cx.quadraticCurveTo(-p.s * .8, 0, 0, -p.s); cx.fill(); cx.restore()
+            }); requestAnimationFrame(a)
+        })();
+        go(0);
+    </script>
+</body>
+
+</html>
